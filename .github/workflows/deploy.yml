@@ -1,0 +1,90 @@
+# Build Maison Aurel and publish it to GitHub Pages.
+#
+# - Every push to main: type-check, snapshot check, lint, build, then deploy.
+# - Every pull request: the same checks and build, no deploy.
+# - Manual run: Actions tab > "Build and deploy" > Run workflow.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Check snapshots
+        # The prerendered copy inside each page must be rebuilt (npm run prerender)
+        # after any change to the templates, page components or data.
+        run: python3 scripts/check-snapshots.py
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npx vite build
+
+      - name: Check the build
+        run: |
+          for page in index about bag product-nocturne product-ivoire product-sanguine product-onyx; do
+            test -s "dist/$page.html" || { echo "::error::missing dist/$page.html"; exit 1; }
+            grep -q '<x-dc>' "dist/$page.html" || { echo "::error::$page.html has no prerendered snapshot"; exit 1; }
+          done
+          if grep -rl 'fonts.googleapis.com' dist; then echo "::error::the build still loads Google Fonts"; exit 1; fi
+          echo "Build size:"; du -sh dist
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
