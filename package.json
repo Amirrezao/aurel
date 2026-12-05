@@ -1,0 +1,34 @@
+{
+  "name": "maison-aurel",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maison Aurel: a concept luxury watch boutique by Amirreza Ashab.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "oxlint src",
+    "seo": "node scripts/seo.mjs",
+    "posters": "python3 scripts/posters.py",
+    "a11y": "python3 scripts/a11y-audit.py",
+    "test:devices": "python3 scripts/device-tests.py",
+    "prerender": "node scripts/preview-build.mjs && python3 scripts/prerender.py",
+    "build:offline": "tsc && node scripts/preview-build.mjs dist-offline"
+  },
+  "devDependencies": {
+    "oxlint": "^1.52.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.2.0",
+    "@fontsource-variable/hanken-grotesk": "^5.2.0",
+    "three": "0.187.0"
+  }
+}

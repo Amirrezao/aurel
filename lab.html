@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' 'sha256-sVIfxzi4vjXBT9kW1aTZtJnW6DReb8cirgsux2cCfnI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types aurel-template aurel-sw">
+<title>Render lab · Maison Aurel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/entries/lab.ts"></script>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: radial-gradient(circle at 50% 45%, #1a272c, #07090b 70%); color: #e8e2d4; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk Fallback', sans-serif; }
+  header, footer { padding: 16px 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  h1 { font: 400 1.4rem/1.1 'Bodoni Moda Variable', 'Bodoni Moda Fallback', serif; margin: 0; }
+  .stage-wrap { position: relative; min-height: 60vh; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid #e8e2d455; border-radius: 99px; padding: 8px 16px; min-height: 36px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #e8e2d4; color: #0b1114; }
+  #readout { font: 12px/1.4 ui-monospace, monospace; opacity: .7; }
+  #fallback { place-self: center; }
+</style>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*bag.html"}},{"not":{"selector_matches":"[data-no-prerender], [target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*bag.html"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<header>
+  <h1>Render lab</h1>
+  <div role="group" aria-label="Reference">
+    <button data-ref="nocturne" aria-pressed="true">Nocturne</button>
+    <button data-ref="ivoire" aria-pressed="false">Ivoire</button>
+    <button data-ref="sanguine" aria-pressed="false">Sanguine</button>
+    <button data-ref="onyx" aria-pressed="false">Onyx</button>
+  </div>
+</header>
+<div class="stage-wrap"><canvas id="stage" aria-label="Watch case rendered in WebGL2. Drag to turn it." role="img"></canvas></div>
+<p id="fallback" hidden>This browser has no WebGL2, so the site shows its drawn watch instead.</p>
+<footer><span id="readout">starting…</span><button id="backend" type="button">Try WebGPU</button><a href="index.html" style="color:inherit">Back to the boutique</a></footer>
+</body>
+</html>
