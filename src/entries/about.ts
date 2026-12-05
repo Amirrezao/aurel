@@ -1,0 +1,36 @@
+/* Entry for the about page. Vite bundles everything imported here. */
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/transitions.css';
+import '../styles/header.css';
+import '../styles/concierge.css';
+import '../styles/about.css';
+import '../runtime/bag';
+import template from '../templates/about.html?raw';
+import { mount } from '../runtime/dc';
+import { initTransitions } from '../runtime/transitions';
+import { initPhase } from '../runtime/phase';
+import { initMidnight } from '../runtime/midnight';
+import { start as startScroll } from '../runtime/scroll';
+import { initHeader } from '../runtime/header';
+import { initSplitTitles } from '../runtime/split';
+import { initSound } from '../runtime/sound';
+import { initConcierge } from '../runtime/concierge';
+import { initDirection } from '../runtime/i18n';
+import { initMetrics } from '../runtime/metrics';
+import { registerOffline } from '../runtime/offline';
+import { Component } from '../pages/about';
+
+initMetrics();
+initDirection();
+initPhase();
+initMidnight();
+startScroll();
+mount(Component, template, { accent: '#C9A77A' });
+initTransitions();
+initHeader();
+initSplitTitles();
+registerOffline();
+initSound();
+initConcierge();

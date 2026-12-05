@@ -1,0 +1,10 @@
+/* Cross-document view transitions: the watch flies between pages. */
+@view-transition { navigation: auto; }
+::view-transition-group(aurel-watch) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1); }
+::view-transition-old(aurel-watch), ::view-transition-new(aurel-watch) { height: 100%; object-fit: contain; animation-duration: 0.9s; }
+::view-transition-old(root) { animation: 0.45s cubic-bezier(0.4, 0, 1, 1) both aurel-out; }
+::view-transition-new(root) { animation: 0.6s cubic-bezier(0, 0, 0.2, 1) 0.15s both aurel-in; }
+::view-transition-group(aurel-header) { animation-duration: 0.6s; }
+@keyframes aurel-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes aurel-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

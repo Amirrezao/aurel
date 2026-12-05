@@ -1,0 +1,241 @@
+body{margin:0;background:#0B1114}
+a{color:#ECE6DA}a:hover{color:#C9A77A}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C9A77A;outline-offset:3px}
+#aw-skin{--m1:#E9ECEE;--m2:#A9B0B5;--m3:#5E666C;--d1:#1F5560;--d2:#0A2229;--dt:#E8E2D4;--h1:#F4F5F6;--h2:#AEB5BA;--s1:#1B2B30;--s2:#0F1A1E;--st:#5C7A80}
+#aw-stage{--a:0deg;--g:50%}
+#aw-stage sc-for,#aw-stage sc-if{display:contents}
+#aw-bezel{-webkit-mask:radial-gradient(circle,transparent 130.5px,#000 131.5px);mask:radial-gradient(circle,transparent 130.5px,#000 131.5px)}
+#aw-track{-webkit-mask:radial-gradient(circle,transparent 116px,#000 116.5px,#000 123px,transparent 123.5px);mask:radial-gradient(circle,transparent 116px,#000 116.5px,#000 123px,transparent 123.5px)}
+/* Small screens: the brand line comes first, then the watch, then
+   the rest. The copy column dissolves (display: contents) so its children
+   can sit either side of the stand. Only the stand moves; the copy keeps
+   its own order, and the DOM (screen readers, Tab) still reads copy first,
+   then the stand, as on wide screens. */
+@media (max-width: 1003px){
+  #hero{row-gap:20px !important;padding-top:12px !important}
+  #hero>.hero-copy{display:contents !important}
+  #hero>.hero-copy>*{flex:1 1 100%;order:3}
+  #hero>.hero-copy>.hero-eyebrow{order:0}
+  #hero>.hero-copy>h1{order:1;font-size:clamp(40px,11.5vw,56px) !important;margin-bottom:4px !important}
+  #aw-skin{order:2;flex-basis:100% !important;margin-bottom:12px}
+  #hero>.hero-copy>[data-phase-line]{margin-top:-8px !important}
+}
+.cd-track{-webkit-mask:radial-gradient(circle,transparent 107px,#000 107.5px,#000 114px,transparent 114.5px);mask:radial-gradient(circle,transparent 107px,#000 107.5px,#000 114px,transparent 114.5px)}
+#aw-viewer{cursor:grab}#aw-viewer:active{cursor:grabbing}
+#st-stage div{box-sizing:border-box}
+.st-layer{transition:transform 1.1s cubic-bezier(0.2,0.7,0.2,1),opacity 0.6s ease}
+.st-ring{-webkit-mask:radial-gradient(circle,transparent 127px,#000 128px);mask:radial-gradient(circle,transparent 127px,#000 128px)}
+.st-back{-webkit-mask:radial-gradient(circle,transparent 97px,#000 98px);mask:radial-gradient(circle,transparent 97px,#000 98px)}
+.st-track{-webkit-mask:radial-gradient(circle,transparent 112px,#000 112.5px,#000 119px,transparent 119.5px);mask:radial-gradient(circle,transparent 112px,#000 112.5px,#000 119px,transparent 119.5px)}
+.st-ch{transition:opacity 0.6s ease}
+@media (max-width: 960px){#st-pin{top:0 !important;padding-top:12px;gap:12px !important;background:#0B1114;box-shadow:0 18px 18px -6px #0B1114}#st-box{height:min(340px,42vh) !important}#st-chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}#st-chips button{flex:none;padding:0 14px !important}.st-ch{min-height:58vh !important}}
+@media (prefers-reduced-motion: reduce){.st-layer,.st-ch{transition:none}}
+@property --m1{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --m2{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --m3{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --d1{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --d2{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --dt{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --h1{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --h2{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --s1{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --s2{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --st{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --lg{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --halo{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --glow{syntax:'<length>';inherits:true;initial-value:0px}
+@property --hlo{syntax:'<number>';inherits:true;initial-value:1}
+#aw-skin,#st-skin{transition:--m1 0.9s ease,--m2 0.9s ease,--m3 0.9s ease,--d1 0.9s ease,--d2 0.9s ease,--dt 0.9s ease,--h1 0.9s ease,--h2 0.9s ease,--s1 0.9s ease,--s2 0.9s ease,--st 0.9s ease,--lg 0.9s ease,--halo 0.9s ease,--glow 0.9s ease,--hlo 0.9s ease,--texo 0.9s ease,--gloss 0.9s ease,--sheen 0.9s ease}
+.aw-dust{position:absolute;border-radius:50%;opacity:0;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes aw-dust-a{0%{transform:translate3d(0,0,0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate3d(18px,-140px,0);opacity:0}}
+@keyframes aw-dust-b{0%{transform:translate3d(0,0,0);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translate3d(-22px,-120px,0);opacity:0}}
+@keyframes aw-dust-c{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate3d(6px,-170px,0);opacity:0}}
+.aw-swing{animation:aw-swing 0.26s ease-in-out infinite alternate}
+@keyframes aw-swing{from{transform:rotate(-150deg)}to{transform:rotate(150deg)}}
+.aw-word{animation:aw-word 1.4s cubic-bezier(0.2,0.7,0.2,1) both}
+@keyframes aw-word{from{opacity:0;letter-spacing:0.7em;filter:blur(6px)}}
+.aw-line{transform-origin:left center;animation:aw-line 1.5s cubic-bezier(0.6,0,0.2,1) both}
+@keyframes aw-line{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce){.aw-dust{display:none}.aw-swing,.aw-word,.aw-line{animation:none}}
+.grain{position:fixed;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:0.019;background:url(../assets/grain.png) repeat;background-size:140px 140px;animation:grain-shift 1.1s steps(5) infinite}
+[data-magnet]{transition:translate 0.45s cubic-bezier(0.2,0.7,0.2,1)}
+@media (pointer: coarse){.grain{animation:none}}
+#viewer[data-off] .aw-dust,#viewer[data-off] .grain{animation-play-state:paused}
+#collection,#house,x-dc footer{content-visibility:auto}
+#collection{contain-intrinsic-size:auto 622px}
+#house{contain-intrinsic-size:auto 516px}
+x-dc footer{contain-intrinsic-size:auto 207px}
+@media (max-width: 700px){#collection{contain-intrinsic-size:auto 2285px}#house{contain-intrinsic-size:auto 804px}x-dc footer{contain-intrinsic-size:auto 345px}}
+#aw-viewer{-webkit-box-reflect:below 0px linear-gradient(transparent 58%, rgba(255,255,255,0.42))}
+.cd-mirror{-webkit-box-reflect:below 0px linear-gradient(transparent 70%, rgba(255,255,255,0.34))}
+.aw-tilt{display:none}
+@media (pointer: coarse){#viewer[data-tilt-ok] ~ div .aw-tilt{display:inline-flex}}
+#collection[data-stagger="armed"] .cd-card{opacity:0;transform:translateY(28px)}
+#collection[data-stagger="go"] .cd-card{animation:cd-in 1s cubic-bezier(0.2,0.7,0.2,1) both}
+@keyframes cd-in{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion: reduce){#collection .cd-card{animation:none !important;opacity:1 !important;transform:none !important}}
+@property --gold{syntax:'<percentage>';inherits:false;initial-value:42%}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --g{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --dx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --dy{syntax:'<percentage>';inherits:false;initial-value:40%}
+@property --lx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --ly{syntax:'<percentage>';inherits:false;initial-value:34%}
+@property --bx{syntax:'<length>';inherits:false;initial-value:0px}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --sy{syntax:'<percentage>';inherits:false;initial-value:30%}
+@property --so{syntax:'<number>';inherits:false;initial-value:0}
+@property --texo{syntax:'<number>';inherits:true;initial-value:0}
+@property --gloss{syntax:'<number>';inherits:true;initial-value:0}
+@property --sheen{syntax:'<number>';inherits:true;initial-value:0.5}
+.gold{transition:--gold 0.9s cubic-bezier(0.2,0.7,0.2,1)}
+@supports ((-webkit-background-clip: text) or (background-clip: text)){.gold{background:linear-gradient(100deg,#8A6A3F 0%,#C9A77A 18%,#E6CB9B calc(var(--gold) - 10%),#FFF2D6 var(--gold),#E0C08C calc(var(--gold) + 9%),#B48E58 74%,#D8B882 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent !important;padding-right:0.08em;margin-right:-0.08em}}
+@media (hover: none){.gold{animation:gold-sweep 7s ease-in-out infinite alternate}}
+@keyframes gold-sweep{from{--gold:18%}to{--gold:86%}}
+@media (prefers-reduced-motion: reduce){.gold{animation:none}}
+h1,h2,h3{font-kerning:normal;font-optical-sizing:auto;text-wrap:balance}
+h2{letter-spacing:-0.012em}
+p,dd,li{text-wrap:pretty}
+@keyframes grain-shift{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@property --kt{syntax:'<percentage>';inherits:false;initial-value:130%}
+@keyframes kt-in{from{--kt:-30%;filter:blur(12px);opacity:0}}
+.kt{-webkit-mask-image:linear-gradient(100deg,#000 var(--kt),transparent calc(var(--kt) + 28%));mask-image:linear-gradient(100deg,#000 var(--kt),transparent calc(var(--kt) + 28%))}
+.kt-load{animation:kt-in 1.8s cubic-bezier(0.2,0.7,0.2,1) both}
+@supports (animation-timeline: view()){.kt-view{animation:kt-in linear both;animation-timeline:view();animation-range:entry 5% cover 32%}}
+@media (prefers-reduced-motion: reduce){.grain{animation:none}.kt-load,.kt-view{animation:none !important}}
+/* One hero line per light phase; only the visitor's current phase shows. */
+[data-phase-line]{display:none}
+:root[data-phase=day] [data-phase-line=day],:root[data-phase=dusk] [data-phase-line=dusk],:root[data-phase=night] [data-phase-line=night],:root[data-phase=dawn] [data-phase-line=dawn]{display:block}
+
+/* The 3D stand. The canvas fills the stand and lets pointer events
+   through to the stand's own controls. Once its first frame is drawn the page
+   gets .gl-stand and the drawn CSS watch (224 layers) stops rendering at all.
+   The exploded view gets the same canvas (.gl-inside below). */
+#aw-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+.gl-stand #aw-gl { opacity: 1; }
+/* The stand's renderer draws the silk; the page's own canvas goes. */
+.gl-stand #aw-silk { display: none; }
+.gl-stand:not(.gl-story) #aw-stage { display: none; }
+/* While the canvas is lent to the exploded view, the stand shows its poster:
+   the drawn watch beneath it (224 layers) need not come back. */
+html:not(.gl-noposter).gl-story #aw-stage { display: none; }
+@media (prefers-reduced-motion: reduce) { #aw-gl { transition: none; } }
+
+/* Act III in 3D. The same canvas moves into the exploded view's box
+   (one GPU context for the page); once it has drawn there the page gets
+   .gl-inside and the drawn CSS watch fades out under it. */
+.gl-inside #aw-gl { opacity: 1; }
+#st-skin { transition: opacity 0.6s ease, visibility 0s linear 0s; }
+/* Faded, then out of the picture: hidden layers are neither painted nor
+   composited, transparent ones still are, on every frame of a scroll. */
+.gl-inside #st-skin { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+.ex-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; }
+.gl-inside .ex-overlay { display: block; }
+.ex-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ex-leaders polyline { fill: none; stroke: oklch(0.926 0.017 85 / 0.55); stroke-width: 1; vector-effect: non-scaling-stroke; transition: opacity 0.5s ease, stroke 0.5s ease; }
+.ex-leaders polyline.is-on { stroke: var(--aurel-lume); }
+.ex-leaders circle { fill: var(--aurel-ivory); transition: opacity 0.5s ease, fill 0.5s ease; }
+.ex-leaders circle.is-on { fill: var(--aurel-lume); }
+.ex-label { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; white-space: nowrap; opacity: 0; transition: opacity 0.5s ease; will-change: transform; }
+.ex-label__name { font: 500 11px/1 var(--font-text); letter-spacing: 0.22em; text-transform: uppercase; color: var(--aurel-ivory); transition: color 0.5s ease; }
+.ex-label__note { font: 400 11px/1.2 var(--font-text); letter-spacing: 0.04em; color: var(--aurel-ivory-3); }
+.ex-label.is-on .ex-label__name { color: var(--aurel-lume); }
+@media (max-width: 520px) { .ex-label__note { display: none; } .ex-label__name { font-size: 10px; letter-spacing: 0.18em; } }
+@media (prefers-reduced-motion: reduce) { .ex-label, .ex-leaders polyline, .ex-leaders circle, #st-skin { transition: none; } }
+
+/* ---- Split titles: words land on the beat (runtime/split.ts) --- */
+.split-ready .kt { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
+.split-ready .kt-load:not([data-split]), .split-ready .kt-view:not([data-split]) { opacity: 0; }
+.st-src { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+.sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.18em 0.12em 0.34em; margin: -0.18em -0.12em -0.34em; }
+.sw-i { display: inline-block; animation: sw-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--sw-start, 0ms) + var(--sw-k, 0) * var(--sw-beat, 125ms)); }
+.sw-gold { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+@keyframes sw-rise {
+  from { transform: translateY(112%) rotate(2deg); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+/* The stand takes keyboard focus; the ring sits inside its frame. */
+#aw-viewer:focus { outline: none; }
+#aw-viewer:focus-visible { outline: 1px solid var(--aurel-gold); outline-offset: -6px; }
+
+/* Poster (first paint): a frame rendered from the 3D watch itself, so the
+   page opens on the 3D look and the live renderer takes over in place, with
+   a short cross-fade. The stand's framing is fixed above 430 px wide (one
+   wide poster, cropped at the sides) and scales with the width below it
+   (one phone poster, scaled to cover, pinned on the 57 % centre line). */
+#aw-viewer { container: aw / inline-size; }
+#aw-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+/* One element per variant, each with its own address in the markup (so it is
+   resolved against the page); only the one shown is ever downloaded. */
+#aw-poster > i { position: absolute; inset: 0; display: none; background-repeat: no-repeat; background-position: 50% 0; background-size: 736px 499px; }
+#aw-poster > .p-d-w { display: block; }
+:root[data-phase='night'] #aw-poster > .p-d-w { display: none; }
+:root[data-phase='night'] #aw-poster > .p-n-w { display: block; }
+@container aw (width < 430px) {
+  #aw-poster > i { background-position: 50% 57%; background-size: cover; }
+  #aw-poster > .p-d-w, #aw-poster > .p-n-w { display: none !important; }
+  #aw-poster > .p-d-p { display: block; }
+  :root[data-phase='night'] #aw-poster > .p-d-p { display: none; }
+  :root[data-phase='night'] #aw-poster > .p-n-p { display: block; }
+}
+.gl-stand #aw-poster, .gl-noposter #aw-poster { opacity: 0; visibility: hidden; }
+
+/* Touch screens: the pointer-following sheen on the collection cards has no
+   pointer to follow, and its blend layer would cost every scroll frame. */
+@media (hover: none) {
+  [data-sheen] { display: none; }
+}
+
+/* Touch screens: the grain stays, but still (it does not drift there), so it
+   needs only the screen's own size rather than a layer four times larger. */
+@media (pointer: coarse) {
+  .grain { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
+}
+
+/* Touch screens: the collection's small dials go without their fine sunray
+   and guilloché textures (gradients of hundreds of segments, costly to paint
+   at phone density each time a card scrolls into view). */
+@media (pointer: coarse) {
+  #collection [data-tex] { display: none; }
+}
+
+/* Phones: the opened watch, rendered from the 3D, holds the section until the
+   canvas arrives once the scroll rests; the heavier drawn version stays off. */
+#st-poster { display: none; }
+@media (pointer: coarse) {
+  html:not(.gl-noposter) #st-poster { display: block; position: absolute; inset: 0; pointer-events: none; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+  #st-poster > i { position: absolute; inset: 0; display: none; background: no-repeat 50% 50% / cover; }
+  #st-poster > .p-d { display: block; }
+  :root[data-phase='night'] #st-poster > .p-d { display: none; }
+  :root[data-phase='night'] #st-poster > .p-n { display: block; }
+  html:not(.gl-noposter) #st-skin { visibility: hidden; }
+  .gl-inside #st-poster { opacity: 0; visibility: hidden; }
+}
+
+/* Inside the case: an assembly rail on the box's left edge. As the chapters
+   scroll past, a gold line fills it and a small carriage rides down to each
+   layer's notch, so the reader always sees how far into the watch they are.
+   Linked to scroll by CSS alone (a view timeline), so it runs off the main
+   thread and costs a phone nothing; without that support it simply stays away. */
+.st-rail { display: none; }
+@supports (timeline-scope: --st) and (animation-timeline: view()) {
+  #st-wrap { timeline-scope: --st; }
+  #st-chapters { view-timeline: --st block; }
+  .st-rail { display: block; position: absolute; z-index: 3; left: 22px; top: 28px; bottom: 52px; width: 1px; background: rgba(236,230,218,0.16); pointer-events: none; }
+  .st-rail > i { position: absolute; left: -4px; width: 9px; height: 1px; background: rgba(236,230,218,0.42); }
+  .st-rail-fill { position: absolute; inset: 0; background: var(--ac, #C9A96E); opacity: 0.85; transform-origin: 50% 0; transform: scaleY(0); animation: st-rail-fill linear both; animation-timeline: --st; animation-range: contain 0% contain 100%; }
+  .st-rail-cart { position: absolute; left: 0; top: 0; width: 1px; height: 100%; animation: st-rail-cart linear both; animation-timeline: --st; animation-range: contain 0% contain 100%; }
+  .st-rail-cart > em { position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; border: 1px solid var(--ac, #C9A96E); background: #0F181C; transform: rotate(45deg); }
+}
+@keyframes st-rail-fill { to { transform: scaleY(1); } }
+@keyframes st-rail-cart { to { transform: translateY(100%); } }

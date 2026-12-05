@@ -1,0 +1,60 @@
+/* Base: page colour, and the no-JS link colours. */
+html,body{margin:0;background:#0B1114}
+x-dc{display:block}
+html:not(.js) a{color:#ECE6DA}
+html:not(.js) a:hover{color:#C9A77A}
+
+
+/* Skip link (WCAG 2.4.1): the first Tab stop, shown only when focused. */
+.aurel-skip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--aurel-ivory);
+  color: var(--aurel-night) !important;
+  font: 500 13px/1.2 var(--font-text);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  translate: 0 calc(-100% - 24px);
+}
+.aurel-skip:focus-visible {
+  translate: 0 0;
+  outline: 2px solid var(--aurel-gold);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurel-skip { transition: translate var(--dur-quick) var(--ease-land); }
+}
+
+/* The skip target takes focus without drawing a ring around the whole page. */
+main[tabindex='-1']:focus { outline: none; }
+
+/* Target size (WCAG 2.5.8): inline footer links get at least 24px of height. */
+footer a { display: inline-block; padding-block: 5px; }
+
+/* Read by screen readers, not shown. */
+.aurel-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* Reduced motion, safety net: whatever a component forgot, no
+   animation or transition runs long and nothing scrolls smoothly. Specific
+   components already switch their motion off; this only catches the rest.
+   The reading hairline is scroll-linked (it moves only as the visitor
+   scrolls), so it keeps its scroll timeline. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  body::before { animation-duration: auto !important; }
+}

@@ -1,0 +1,117 @@
+<div style="background: #0B1114; color: #ECE6DA; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Hanken Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; overflow-x: clip">
+<div class="grain" aria-hidden="true"></div>
+
+<a class="aurel-skip" href="#main">Skip to main content</a> <header data-vt-header class="aurel-header" style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="index.html" style="font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 22px; letter-spacing: 0.34em; text-transform: uppercase; text-decoration: none">Maison Aurel</a>
+<button type="button" class="aurel-menu" command="toggle-popover" commandfor="aurel-nav"><span class="aurel-menu__lines" aria-hidden="true"></span>Menu</button><nav id="aurel-nav" class="aurel-nav" popover aria-label="Main"><button type="button" class="aurel-nav__close" command="hide-popover" commandfor="aurel-nav">Close</button>
+<a href="index.html" style="text-decoration: none; padding: 14px 0">The stand</a>
+<a href="index.html#collection" style="text-decoration: none; padding: 14px 0">Collection</a>
+<span style="padding: 14px 0; color: {{accent}}">Bag ({{count}})</span>
+<button type="button" data-on-click="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: transparent; border: 0; color: #ECE6DA; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6" opacity="{{soundWaves}}"></path><path d="M18 6.5a7.8 7.8 0 0 1 0 11" opacity="{{soundWaves}}"></path><path d="M16 10l4 4M20 10l-4 4" opacity="{{soundCross}}"></path></svg>Sound {{soundLabel}}</button>
+<button type="button" class="aurel-mode" data-mode-toggle aria-pressed="false"><svg class="aurel-mode__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>Midnight</button>
+</nav>
+</header>
+
+<main id="main" tabindex="-1" style="max-width: 1320px; margin: 0 auto; padding: 32px 24px 104px; display: flex; flex-direction: column; gap: 48px">
+<div style="margin: -16px 0 -24px"><a href="index.html#collection" class="aw-back" data-on-click="{{goBack}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>Back</a></div>
+<h1 class="kt kt-load" style="animation-delay: 0.2s; margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-weight: 400; font-size: clamp(48px, 5.4vw, 80px); line-height: 1">Your <em class="gold" style="font-style: italic; color: {{accent}}">bag</em></h1>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 56px 0; border-top: 1px solid rgba(236,230,218,0.14)">
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B9C1BF">Your bag is empty.</p>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: {{accent}}; color: #0B1114; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase">Back to the collection</a>
+</div>
+</sc-if>
+
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px">
+
+<ul style="flex: 1.5 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 28px 0; border-top: 1px solid rgba(236,230,218,0.14)">
+<div aria-hidden="true" style="position: relative; flex: none; width: 120px; height: 150px; overflow: hidden; background: #0F181C">
+<div style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(0.34)">
+<div style="position: absolute; left: -76px; top: -240px; width: 152px; height: 480px; background: {{l.strapBg}}"></div>
+<div style="position: absolute; left: -65px; top: -240px; width: 130px; height: 480px; box-sizing: border-box; border-left: 2px dashed {{l.st}}; border-right: 2px dashed {{l.st}}"></div>
+<div style="position: absolute; left: -96px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{l.lugL}}"></div>
+<div style="position: absolute; left: 76px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{l.lugR}}"></div>
+<div style="position: absolute; left: 136px; top: -15px; width: 22px; height: 30px; border-radius: 3px; background: {{l.crownBg}}"></div>
+<div style="position: absolute; left: -140px; top: -140px; width: 280px; height: 280px; border-radius: 50%; background: {{l.caseBg}}"></div>
+<div style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; box-shadow: inset 0 0 0 3px {{l.m3}}, inset 0 4px 10px rgba(0,0,0,0.6); background: {{l.dialBg}}"></div>
+<div style="position: absolute; left: -121px; top: -121px; width: 242px; height: 242px; border-radius: 50%; opacity: 0.45; background: conic-gradient(from 20deg, rgba(255,255,255,0.22), rgba(0,0,0,0.3), rgba(255,255,255,0.16), rgba(0,0,0,0.34), rgba(255,255,255,0.2), rgba(0,0,0,0.3), rgba(255,255,255,0.22))"></div>
+<div class="cd-track" style="position: absolute; left: -116px; top: -116px; width: 232px; height: 232px; border-radius: 50%; background: {{l.trackBg}}"></div>
+<div style="position: absolute; left: -29px; top: 29px; width: 58px; height: 58px; border-radius: 50%; box-shadow: inset 0 1px 3px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.14); background: {{l.subBg}}"></div>
+<div style="position: absolute; left: -1.5px; top: 34px; width: 3px; height: 32px; background: {{l.hand}}; transform-origin: 1.5px 24px; transform: rotate(200deg)"></div>
+<sc-for list="{{l.idx}}" as="ix" hint-placeholder-count="0">
+<div style="position: absolute; left: -3px; top: -104px; width: 6px; height: 20px; background: {{ix.bg}}; transform-origin: 3px 104px; transform: {{ix.t}}"></div>
+</sc-for>
+<div style="position: absolute; left: -5px; top: -60px; width: 10px; height: 72px; clip-path: polygon(50% 0, 100% 84%, 50% 100%, 0 84%); background: {{l.handBg}}; transform-origin: 5px 60px; transform: rotate(305deg)"></div>
+<div style="position: absolute; left: -4px; top: -98px; width: 8px; height: 112px; clip-path: polygon(50% 0, 100% 88%, 50% 100%, 0 88%); background: {{l.handBg}}; transform-origin: 4px 98px; transform: rotate(52deg)"></div>
+<div style="position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: {{l.hand}}"></div>
+</div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-weight: 400; font-style: italic; font-size: 30px; line-height: 1.15">{{l.name}}</h2>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.06em; color: #9CA8A8">Ref. {{l.no}} · {{l.strap}}{{l.note}}</p>
+<button type="button" data-on-click="{{l.remove}}" style="align-self: flex-start; min-height: 44px; padding: 0; background: transparent; border: 0; color: #B9C1BF; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px">Remove</button>
+</div>
+<div role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid rgba(236,230,218,0.3)">
+<button type="button" aria-label="One fewer" data-on-click="{{l.less}}" style="width: 44px; height: 44px; background: transparent; border: 0; color: #ECE6DA; font-size: 18px; line-height: 1">&minus;</button>
+<span style="min-width: 28px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums">{{l.qty}}</span>
+<button type="button" aria-label="One more" data-on-click="{{l.more}}" style="width: 44px; height: 44px; background: transparent; border: 0; color: #ECE6DA; font-size: 18px; line-height: 1">+</button>
+</div>
+<p style="margin: 0; min-width: 96px; text-align: right; font-size: 17px; font-variant-numeric: tabular-nums">{{l.total}}</p>
+</li>
+</sc-for>
+</ul>
+
+<aside aria-label="Order summary" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 32px 28px; border: 1px solid rgba(236,230,218,0.14); background: #0F181C">
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><dt style="color: #B9C1BF">Subtotal</dt><dd style="margin: 0; font-variant-numeric: lining-nums tabular-nums">{{subtotal}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><dt style="color: #B9C1BF">Insured delivery</dt><dd style="margin: 0">Complimentary</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 18px; border-top: 1px solid rgba(236,230,218,0.16)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Total</dt><dd style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-size: 34px">{{subtotal}}</dd></div>
+</dl>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 11px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Delivery details</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="bg-email" style="font-size: 13px; color: #B9C1BF">Email</label>
+<input id="bg-email" type="email" autocomplete="email" style="min-height: 48px; padding: 0 14px; background: #0B1114; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="bg-name" style="font-size: 13px; color: #B9C1BF">Full name</label>
+<input id="bg-name" type="text" autocomplete="name" style="min-height: 48px; padding: 0 14px; background: #0B1114; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="bg-address" style="font-size: 13px; color: #B9C1BF">Address</label>
+<input id="bg-address" type="text" autocomplete="street-address" style="min-height: 48px; padding: 0 14px; background: #0B1114; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="bg-city" style="font-size: 13px; color: #B9C1BF">City</label>
+<input id="bg-city" type="text" autocomplete="address-level2" style="min-height: 48px; padding: 0 14px; background: #0B1114; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px; min-width: 0">
+</div>
+<div style="flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="bg-post" style="font-size: 13px; color: #B9C1BF">Postcode</label>
+<input id="bg-post" type="text" autocomplete="postal-code" style="min-height: 48px; padding: 0 14px; background: #0B1114; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px; min-width: 0">
+</div>
+</div>
+</div>
+
+<button type="button" data-magnet data-on-click="{{checkout}}" style="min-height: 56px; border: 0; border-radius: 0; background: {{accent}}; color: #0B1114; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase">Continue to payment</button>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<p role="status" style="margin: 0; padding: 16px; border: 1px solid {{accent}}; font-size: 14px; line-height: 1.6">This is a concept project. No order was placed and no payment was taken.</p>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+</main>
+
+<footer style="border-top: 1px solid rgba(236,230,218,0.14)">
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<span style="font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-size: 18px; letter-spacing: 0.34em; text-transform: uppercase">Maison Aurel</span>
+<span style="font-size: 12px; letter-spacing: 0.12em; color: #9CA8A8">© 2026 Maison Aurel</span>
+<p style="flex: 1 1 100%; margin: 0; padding-top: 24px; border-top: 1px solid rgba(236,230,218,0.14); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #9CA8A8">Concept project · Fictional brand, illustrative prices · Made by <span style="color: {{accent}}">Amirreza Ashab</span> · <a href="about.html" style="display: inline-block; padding: 4px 0; color: #ECE6DA">About this project</a></p>
+</div>
+</footer>
+</div>

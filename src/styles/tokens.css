@@ -1,0 +1,85 @@
+/*
+ * Maison Aurel design tokens: "Aurel at Midnight".
+ * One source of truth for colour, light phase, type, motion and depth.
+ * Colours are OKLCH (perceptual), so the four light phases can be derived by
+ * moving lightness/chroma only. Browsers without OKLCH fall back to the hex
+ * values declared first. See docs/creative-direction.md.
+ */
+
+:root {
+  /* ---- Core palette (measured from the original design) ---- */
+  --aurel-night: #0b1114;
+  --aurel-night: oklch(0.173 0.011 230);          /* page, the sky at night */
+  --aurel-night-raised: #0f181c;
+  --aurel-night-raised: oklch(0.202 0.015 227);   /* cards, the stand */
+  --aurel-ivory: #ece6da;
+  --aurel-ivory: oklch(0.926 0.017 85);           /* primary text */
+  --aurel-ivory-2: #b9c1bf;
+  --aurel-ivory-2: oklch(0.804 0.009 180);        /* body text */
+  --aurel-ivory-3: #9ca8a8;
+  --aurel-ivory-3: oklch(0.722 0.014 197);        /* labels, captions */
+  --aurel-gold: #c9a77a;
+  --aurel-gold: oklch(0.748 0.072 74);            /* accent, applied indices */
+  --aurel-gilt: #d9b777;
+  --aurel-gilt: oklch(0.795 0.091 83);            /* highlights on gold */
+  --aurel-petrol: #1f4e5a;
+  --aurel-petrol: oklch(0.397 0.054 217);         /* Nocturne dial, act II */
+  --aurel-sanguine: #b3243c;
+  --aurel-sanguine: oklch(0.504 0.177 18);        /* Sanguine, the hour before dawn */
+  --aurel-lume: #8fe8ac;
+  --aurel-lume: oklch(0.869 0.123 152);           /* Super-LumiNova, act III */
+  --aurel-dawn: #e9c7a1;
+  --aurel-dawn: oklch(0.85 0.06 65);              /* first light, act V */
+
+  /* Wide-gamut screens get a more luminous lume and a richer petrol. */
+  @supports (color: color(display-p3 1 1 1)) {
+    --aurel-lume: oklch(0.88 0.17 152);
+    --aurel-petrol: oklch(0.41 0.075 217);
+  }
+
+  /* ---- Light phase: set on <html data-phase> from the visitor's local time ----
+   * day:   studio light, full metal reflections, lume off
+   * dusk:  warm low key light, lume starts to charge
+   * night: key light down to a pin spot, lume carries the dial
+   * dawn:  cool fill rising, warm rim, lume fading
+   */
+  --phase-key: 1;           /* studio key light intensity, 0..1 */
+  --phase-lume: 0;          /* lume emission, 0..1 */
+  --phase-warmth: 0;        /* -1 cool .. 1 warm colour temperature of the light */
+  --phase-sky: var(--aurel-night);
+
+  /* ---- Typography ---- */
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif;   /* variable: opsz 6–96, wght 400–700 */
+  --font-text: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Hanken Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif; /* variable: wght 300–600 */
+  --step--1: clamp(0.75rem, 0.72rem + 0.1vw, 0.8rem);   /* labels, tracked caps */
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);   /* body */
+  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --step-2: clamp(2.1rem, 1.6rem + 2.2vw, 3.25rem);     /* section titles */
+  --step-3: clamp(3rem, 2rem + 5vw, 6.5rem);            /* hero */
+  --tracking-caps: 0.28em;
+  --measure: 44ch;
+
+  /* ---- Motion: mechanical precision. Things land; nothing bounces. ---- */
+  --ease-land: cubic-bezier(0.16, 1, 0.3, 1);     /* long settle, like a balance coming to rest */
+  --ease-tick: steps(1, end);                      /* the 8-beat seconds hand */
+  --ease-swing: cubic-bezier(0.45, 0, 0.55, 1);    /* symmetric, for camera moves */
+  --dur-instant: 120ms;
+  --dur-quick: 240ms;
+  --dur-move: 600ms;
+  --dur-scene: 1200ms;
+  --dur-reveal: 1800ms;
+  --beat: 125ms;                                   /* 28,800 vph = 8 beats per second */
+
+  /* ---- Depth ---- */
+  --radius-hairline: 1px;
+  --rule: 1px solid oklch(0.926 0.017 85 / 0.14);
+  --shadow-stand: 0 40px 80px -30px oklch(0 0 0 / 0.7);
+}
+
+:root[data-phase='dusk'] { --phase-key: 0.7; --phase-lume: 0.35; --phase-warmth: 0.6; }
+:root[data-phase='night'] { --phase-key: 0.25; --phase-lume: 1; --phase-warmth: -0.2; }
+:root[data-phase='dawn'] { --phase-key: 0.55; --phase-lume: 0.2; --phase-warmth: 0.3; --phase-sky: oklch(0.2 0.02 250); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-move: 0ms; --dur-scene: 0ms; --dur-reveal: 0ms; }
+}

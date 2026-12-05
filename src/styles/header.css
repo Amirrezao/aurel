@@ -1,0 +1,293 @@
+/*
+ * Site header and navigation.
+ * Wide screens: one row of links. Below 1080px the links fold into a
+ * full-screen sheet opened by the Menu button. The sheet is a native popover
+ * driven by invoker commands (command / commandfor, Baseline since Safari
+ * 26.2), so opening, closing, Esc and focus return work without JavaScript.
+ */
+
+.aurel-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 36px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  /* Undo the browser's popover styles while the links sit in the header row. */
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+}
+
+.aurel-menu,
+.aurel-nav__close {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .aurel-header {
+    flex-wrap: nowrap !important;
+    padding-block: 18px !important;
+  }
+
+  /* The wordmark stays on one line beside the Menu button. */
+  .aurel-header > a:first-child {
+    white-space: nowrap;
+    font-size: clamp(15px, 4.6vw, 22px) !important;
+    letter-spacing: 0.28em !important;
+  }
+
+  .aurel-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 2px;
+    background: none;
+    border: 0;
+    color: var(--aurel-ivory);
+    font: 500 12px/1 var(--font-text);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Two hairlines: a quiet nod to clock hands at rest. */
+  .aurel-menu__lines {
+    display: inline-block;
+    width: 20px;
+    height: 7px;
+    border-block: 1px solid currentColor;
+  }
+
+  .aurel-nav:not(:popover-open) {
+    display: none;
+  }
+
+  .aurel-nav:popover-open {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: max(96px, env(safe-area-inset-top)) 28px max(40px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    overflow-y: auto;
+    background: var(--aurel-night);
+    color: var(--aurel-ivory);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 9vw, 44px);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-optical-sizing: auto;
+  }
+
+  .aurel-nav:popover-open > a,
+  .aurel-nav:popover-open > span {
+    padding: 10px 0 !important;
+    line-height: 1.15;
+  }
+
+  /* The sound switch stays small: a setting, not a destination. */
+  .aurel-nav:popover-open > button:not(.aurel-nav__close) {
+    margin-top: 28px;
+    font-family: var(--font-text) !important;
+  }
+
+  .aurel-nav__close {
+    display: inline-flex;
+    align-items: center;
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: 24px;
+    min-height: 44px;
+    padding: 0 2px;
+    background: none;
+    border: 0;
+    color: var(--aurel-ivory);
+    font: 500 12px/1 var(--font-text);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .aurel-menu:focus-visible,
+  .aurel-nav__close:focus-visible {
+    outline: 1px solid var(--aurel-gold);
+    outline-offset: 6px;
+  }
+
+  /* The page behind the sheet does not scroll. */
+  html:has(.aurel-nav:popover-open) {
+    overflow: hidden;
+  }
+}
+
+/* Entry and exit: a slow dusk fade, the links rising one by one. */
+@media (max-width: 1080px) and (prefers-reduced-motion: no-preference) {
+  .aurel-nav {
+    transition:
+      opacity var(--dur-move) var(--ease-land),
+      display var(--dur-move);
+    transition-behavior: allow-discrete;
+  }
+
+  .aurel-nav:popover-open {
+    opacity: 1;
+  }
+
+  .aurel-nav:not(:popover-open) {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .aurel-nav:popover-open {
+      opacity: 0;
+    }
+  }
+
+  .aurel-nav:popover-open > a,
+  .aurel-nav:popover-open > span {
+    transition: opacity var(--dur-scene) var(--ease-land), translate var(--dur-scene) var(--ease-land);
+  }
+
+  @starting-style {
+    .aurel-nav:popover-open > a,
+    .aurel-nav:popover-open > span {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  .aurel-nav:popover-open > :nth-child(3) { transition-delay: 60ms; }
+  .aurel-nav:popover-open > :nth-child(4) { transition-delay: 120ms; }
+  .aurel-nav:popover-open > :nth-child(5) { transition-delay: 180ms; }
+  .aurel-nav:popover-open > :nth-child(6) { transition-delay: 240ms; }
+  .aurel-nav:popover-open > :nth-child(7) { transition-delay: 300ms; }
+}
+
+/* ---- Midnight mode --------------------------------------------
+ * The switch sits with the sound switch: a setting, not a destination. */
+.aurel-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--aurel-ivory);
+  font: 500 12px/1 var(--font-text);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-move) var(--ease-land);
+}
+.aurel-mode__moon { transition: fill var(--dur-move) var(--ease-land), filter var(--dur-move) var(--ease-land); }
+.aurel-mode[aria-pressed='true'] { color: var(--aurel-lume); }
+.aurel-mode[aria-pressed='true'] .aurel-mode__moon {
+  fill: currentColor;
+  filter: drop-shadow(0 0 5px oklch(0.88 0.17 152 / 0.7));
+}
+.aurel-mode:focus-visible { outline: 1px solid var(--aurel-gold); outline-offset: 6px; }
+@media (max-width: 1080px) {
+  .aurel-nav:popover-open > button + button.aurel-mode { margin-top: 6px; }
+}
+
+/* Night falls from the switch: a circular wipe (same-document View Transition). */
+html.vt-midnight::view-transition-old(root),
+html.vt-midnight::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-to-night::view-transition-new(root) { animation: 1s cubic-bezier(0.16, 1, 0.3, 1) both aurel-nightfall; }
+html.vt-to-day::view-transition-old(root) { z-index: 1; animation: 1s cubic-bezier(0.7, 0, 0.84, 0) both aurel-daybreak; }
+@keyframes aurel-nightfall {
+  from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
+}
+@keyframes aurel-daybreak {
+  from { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+}
+
+/* Lamplight: after dark the page is dimmed except in a pool of light that
+ * follows the pointer (midnight.ts moves it with a transform). Veil alpha
+ * peaks at 0.4, which keeps the dimmest caption above 4.5:1 contrast. */
+.aurel-veil {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 300vmax;
+  height: 300vmax;
+  margin: -150vmax 0 0 -150vmax;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(circle at center,
+    oklch(0.05 0.01 235 / 0) 0,
+    oklch(0.05 0.01 235 / 0) 12vmax,
+    oklch(0.05 0.01 235 / 0.22) 24vmax,
+    oklch(0.05 0.01 235 / 0.36) 38vmax,
+    oklch(0.05 0.01 235 / 0.4) 52vmax);
+  transition: opacity var(--dur-reveal) var(--ease-land), visibility 0s linear var(--dur-reveal);
+  will-change: transform;
+}
+:root[data-phase='night'] .aurel-veil {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-reveal) var(--ease-land), visibility 0s;
+}
+/* The stand carries its own night lighting: it sits above the veil. */
+:root[data-phase='night'] #viewer { z-index: 31; }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .aurel-veil { display: none; }
+}
+@media print {
+  .aurel-veil { display: none; }
+}
+
+/* ---- Reading progress -----------------------------------------
+ * A hairline across the top, filled as the page is read: a CSS scroll-driven
+ * animation, so it runs off the main thread with no script at all. Baseline
+ * across engines since Firefox 159; elsewhere it simply is not there. */
+/* The hairline takes the accent of the act on stage (home page,
+ * <html data-act>); one accent per scene, as the creative direction asks. */
+:root { --act-accent: var(--aurel-gold); }
+:root[data-act='2'] { --act-accent: oklch(0.66 0.075 217); }  /* petrol, lifted to read on night */
+:root[data-act='3'] { --act-accent: var(--aurel-lume); }
+:root[data-act='4'] { --act-accent: oklch(0.6 0.17 18); }     /* sanguine, lifted */
+:root[data-act='5'] { --act-accent: var(--aurel-dawn); }
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 45;
+    height: 1px;
+    background-color: var(--act-accent);
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.25), #000);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.25), #000);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    transition: background-color var(--dur-scene) var(--ease-land);
+    animation: aurel-read linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes aurel-read { to { transform: scaleX(1); } }

@@ -1,0 +1,286 @@
+<div style="background: #0B1114; color: #ECE6DA; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Hanken Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; overflow-x: clip">
+<div class="grain" aria-hidden="true"></div>
+
+<a class="aurel-skip" href="#main">Skip to main content</a> <header data-vt-header class="aurel-header" style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="index.html" style="font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 22px; letter-spacing: 0.34em; text-transform: uppercase; text-decoration: none">Maison Aurel</a>
+<button type="button" class="aurel-menu" command="toggle-popover" commandfor="aurel-nav"><span class="aurel-menu__lines" aria-hidden="true"></span>Menu</button><nav id="aurel-nav" class="aurel-nav" popover aria-label="Main"><button type="button" class="aurel-nav__close" command="hide-popover" commandfor="aurel-nav">Close</button>
+<a href="index.html" style="text-decoration: none; padding: 14px 0">The stand</a>
+<a href="index.html#collection" style="text-decoration: none; padding: 14px 0">Collection</a>
+<a href="bag.html" style="text-decoration: none; padding: 14px 0; color: {{accent}}">Bag</a>
+<button type="button" data-on-click="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: transparent; border: 0; color: #ECE6DA; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6" opacity="{{soundWaves}}"></path><path d="M18 6.5a7.8 7.8 0 0 1 0 11" opacity="{{soundWaves}}"></path><path d="M16 10l4 4M20 10l-4 4" opacity="{{soundCross}}"></path></svg>Sound {{soundLabel}}</button>
+<button type="button" class="aurel-mode" data-mode-toggle aria-pressed="false"><svg class="aurel-mode__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>Midnight</button>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div style="max-width: 1320px; margin: 0 auto; padding: 8px 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #9CA8A8">
+<a href="index.html#collection" class="aw-back" data-on-click="{{goBack}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>Back</a>
+<span aria-hidden="true" style="width: 1px; height: 14px; background: rgba(236,230,218,0.22)"></span>
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="index.html#collection" style="color: #9CA8A8; text-decoration: none; padding: 12px 0">Collection</a>
+<span style="padding: 12px 0">/</span>
+<span style="padding: 12px 0; color: #ECE6DA">{{w.name}}</span>
+</nav>
+</div>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px">
+
+<div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p id="pd-help" class="aurel-sr" style="margin: 0">Use the keys: left and right arrows turn the watch, plus and minus zoom, 1 to 5 choose whole watch, dial, small seconds, crown and caseback. On a touch screen, pinch or double tap to zoom.</p>
+<p id="pd-live" class="aurel-sr" aria-live="polite" aria-atomic="true" data-dc-hold style="margin: 0"></p>
+<div id="pd-stage" data-vt-land role="application" aria-roledescription="3D watch viewer" aria-label="{{stageLabel}}" aria-describedby="pd-help" tabindex="0" style="position: relative; height: min(600px, 130vw); overflow: hidden; border: 1px solid rgba(236,230,218,0.14); background: {{stageBg}}">
+<div id="pd-poster" class="gl-poster" aria-hidden="true" data-poster="{{posterOn}}"><i class="p-d-w" style="background-image: url(poster/product-{{posterSlug}}-day-w.webp)"></i><i class="p-d-p" style="background-image: url(poster/product-{{posterSlug}}-day-p.webp)"></i><i class="p-n-w" style="background-image: url(poster/product-{{posterSlug}}-night-w.webp)"></i><i class="p-n-p" style="background-image: url(poster/product-{{posterSlug}}-night-p.webp)"></i></div>
+<div data-fx="lx ly" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 34%), rgba(236,222,196,0.13), rgba(236,222,196,0) 52%)"></div>
+<div id="pd-zoom" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 1800px; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transform: {{zoomT}}">
+<div id="pd-flip" style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1); transform: rotateY({{flipDeg}})">
+<div class="pd-face">
+<div class="{{swapClass}}" style="position: absolute; left: -76px; top: -420px; width: 152px; height: 840px; background: {{strapBg}}"></div>
+<div class="{{swapClass}}" style="position: absolute; left: -65px; top: -420px; width: 130px; height: 840px; box-sizing: border-box; border-left: 1.5px dashed {{stitch}}; border-right: 1.5px dashed {{stitch}}"></div>
+<div style="position: absolute; left: -96px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{lugL}}"></div>
+<div style="position: absolute; left: 76px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{lugR}}"></div>
+<div style="position: absolute; left: 136px; top: -15px; width: 22px; height: 30px; border-radius: 3px; background: {{crownBg}}"></div>
+<div style="position: absolute; left: -140px; top: -140px; width: 280px; height: 280px; border-radius: 50%; box-shadow: 0 30px 60px rgba(0,0,0,0.5); background: {{caseBg}}"></div>
+<div style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; box-shadow: inset 0 0 0 3px {{w.m3}}, inset 0 4px 10px rgba(0,0,0,0.6); background: {{dialBg}}"></div>
+<div style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; background: {{fin.tex}}; -webkit-mask: {{fin.texmask}}; mask: {{fin.texmask}}; opacity: {{fin.texo}}"></div>
+<div style="position: absolute; left: -121px; top: -121px; width: 242px; height: 242px; border-radius: 50%; opacity: {{fin.sheen}}; background: conic-gradient(from 20deg, rgba(255,255,255,0.22), rgba(0,0,0,0.3), rgba(255,255,255,0.16), rgba(0,0,0,0.34), rgba(255,255,255,0.2), rgba(0,0,0,0.3), rgba(255,255,255,0.22))"></div>
+<div id="pd-track" style="position: absolute; left: -116px; top: -116px; width: 232px; height: 232px; border-radius: 50%; background: {{trackBg}}"></div>
+<div style="position: absolute; left: -70px; top: -74px; width: 140px; text-align: center; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-size: 12px; letter-spacing: 0.34em; text-indent: 0.34em; color: {{w.dt}}">AUREL</div>
+<div style="position: absolute; left: -70px; top: -55px; width: 140px; text-align: center; font-size: 5px; font-weight: 500; letter-spacing: 0.36em; text-indent: 0.36em; color: {{w.dt}}">AUTOMATIC</div>
+<div style="position: absolute; left: -29px; top: 29px; width: 58px; height: 58px; border-radius: 50%; box-shadow: inset 0 1px 3px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.14); background: repeating-radial-gradient(circle, rgba(0,0,0,0.26) 0 1.5px, rgba(0,0,0,0.12) 1.5px 3px), {{w.d2}}"></div>
+<div style="position: absolute; left: -1px; top: 34px; width: 2px; height: 32px; background: {{w.h1}}; transform-origin: 1px 24px; transform: rotate(200deg)"></div>
+<sc-for list="{{indices}}" as="ix" hint-placeholder-count="0">
+<div style="position: absolute; left: -2.5px; top: -104px; width: 5px; height: 20px; background: {{handBg}}; transform-origin: 2.5px 104px; transform: {{ix.t}}"></div>
+</sc-for>
+<div style="position: absolute; left: -5px; top: -60px; width: 10px; height: 72px; clip-path: polygon(50% 0, 100% 84%, 50% 100%, 0 84%); background: {{handBg}}; transform-origin: 5px 60px; transform: rotate(305deg)"></div>
+<div style="position: absolute; left: -4px; top: -98px; width: 8px; height: 112px; clip-path: polygon(50% 0, 100% 88%, 50% 100%, 0 88%); background: {{handBg}}; transform-origin: 4px 98px; transform: rotate(52deg)"></div>
+<div style="position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: {{pinBg}}"></div>
+<div data-fx="gx" style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; background: linear-gradient(112deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.16) 44%, rgba(255,255,255,0.03) 52%, rgba(255,255,255,0) 62%); background-size: 240% 100%; background-position: var(--gx, 50%) 0"></div>
+<div data-fx="dx dy" style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; background: radial-gradient(circle at var(--dx, 50%) var(--dy, 38%), rgba(255,255,255,0.22), rgba(255,255,255,0.05) 30%, rgba(255,255,255,0) 52%)"></div>
+<div data-fx="dx dy" style="position: absolute; left: -124px; top: -124px; width: 248px; height: 248px; border-radius: 50%; background: radial-gradient(ellipse 30% 17% at var(--dx, 42%) var(--dy, 30%), rgba(255,255,255,0.62), rgba(255,255,255,0.12) 55%, rgba(255,255,255,0) 100%); opacity: {{fin.gloss}}"></div>
+<div class="pd-sapph"></div>
+<div class="pd-fringe"></div>
+</div>
+<div class="pd-face" style="transform: rotateY(180deg)">
+<div class="{{swapClass}}" style="position: absolute; left: -76px; top: -420px; width: 152px; height: 840px; background: {{strapBack}}"></div>
+<div class="{{swapClass}}" style="position: absolute; left: -65px; top: -420px; width: 130px; height: 840px; box-sizing: border-box; border-left: 1.5px dashed {{stitch}}; border-right: 1.5px dashed {{stitch}}"></div>
+<div style="position: absolute; left: -96px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{lugR}}"></div>
+<div style="position: absolute; left: 76px; top: -164px; width: 20px; height: 328px; border-radius: 6px; background: {{lugL}}"></div>
+<div style="position: absolute; left: -158px; top: -15px; width: 22px; height: 30px; border-radius: 3px; background: {{crownBg}}"></div>
+<div style="position: absolute; left: -140px; top: -140px; width: 280px; height: 280px; border-radius: 50%; box-shadow: 0 30px 60px rgba(0,0,0,0.5); background: {{caseBg}}"></div>
+<div style="position: absolute; left: -126px; top: -126px; width: 252px; height: 252px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25), inset 0 2px 6px rgba(0,0,0,0.45); background: {{ringBg}}"></div>
+<sc-for list="{{engraveChars}}" as="ch" hint-placeholder-count="0">
+<span class="pd-chr" style="position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; line-height: 20px; text-align: center; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 14px; color: {{engraveInk}}; text-shadow: 0 1px 0 rgba(255,255,255,0.4), 0 -1px 0 rgba(0,0,0,0.35); transform-origin: 10px 10px; transform: {{ch.t}}">{{ch.c}}</span>
+</sc-for>
+<sc-for list="{{houseChars}}" as="ch" hint-placeholder-count="0">
+<span style="position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; line-height: 12px; text-align: center; font-size: 7px; font-weight: 500; color: {{engraveInk}}; opacity: 0.8; text-shadow: 0 1px 0 rgba(255,255,255,0.3); transform-origin: 6px 6px; transform: {{ch.t}}">{{ch.c}}</span>
+</sc-for>
+<div style="position: absolute; left: -92px; top: -92px; width: 184px; height: 184px; border-radius: 50%; box-shadow: 0 0 0 3px {{w.m3}}, 0 0 0 4px rgba(0,0,0,0.35), inset 0 2px 8px rgba(0,0,0,0.7); background: repeating-linear-gradient(115deg, #24282B 0 7px, #353A3E 7px 14px); overflow: hidden">
+<div class="pd-rotor" style="position: absolute; left: 4px; top: 4px; width: 176px; height: 176px; border-radius: 50%; clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%); background: repeating-radial-gradient(circle, #E6C88E 0 3px, #C29A56 3px 6px)"></div>
+<div style="position: absolute; left: 83px; top: 22px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #B3243C 0 4px, #D9B777 4.5px 7px, #8C6B36 7.5px)"></div>
+<div style="position: absolute; left: 132px; top: 64px; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle, #B3243C 0 3px, #D9B777 3.5px 5.5px, #8C6B36 6px)"></div>
+<div style="position: absolute; left: 30px; top: 70px; width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 4px solid #D9B777; background: linear-gradient(#D9B777, #D9B777) 50% 50% / 100% 3px no-repeat, linear-gradient(#D9B777, #D9B777) 50% 50% / 3px 100% no-repeat"></div>
+<div style="position: absolute; left: 81px; top: 81px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #2B2F32 0 2px, #E9ECEE 2.5px 6px, #7F878C 6.5px)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.14) 44%, rgba(255,255,255,0.02) 54%, rgba(255,255,255,0) 64%)"></div>
+</div>
+</div>
+</div>
+</div>
+<p style="position: absolute; left: 20px; bottom: 16px; margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #9CA8A8">{{viewLabel}}</p>
+</div>
+<div role="group" aria-label="Close-ups" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="4">
+<button type="button" data-on-click="{{v.go}}" style="min-height: 44px; padding: 0 20px; background: transparent; color: #ECE6DA; border: 1px solid {{v.ring}}; border-radius: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase">{{v.label}}</button>
+</sc-for>
+<button type="button" data-try-on aria-haspopup="dialog" style="min-height: 44px; padding: 0 20px; background: transparent; color: {{accent}}; border: 1px solid {{accent}}; border-radius: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase">Try it on</button>
+</div>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: {{accent}}">Reference {{w.no}}</p>
+<h1 class="kt kt-load" style="animation-delay: 0.2s; margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-weight: 400; font-style: italic; font-size: clamp(56px, 6vw, 88px); line-height: 1">{{w.name}}</h1>
+<p style="margin: 0; font-size: 22px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums">{{w.price}}</p>
+</div>
+<p style="margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">{{w.desc}}</p>
+
+<div style="display: flex; flex-direction: column; gap: 22px; padding-top: 24px; border-top: 1px solid rgba(236,230,218,0.16)">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8"><span>Make it yours</span><span style="color: #ECE6DA">{{customNote}}</span></p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8"><span>Case</span><span style="color: #ECE6DA">{{caseName}}</span></p>
+<div role="group" aria-label="Case" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<button type="button" aria-label="{{c.name}}" aria-pressed="{{c.pressed}}" data-on-click="{{c.pick}}" style="width: 52px; height: 52px; padding: 5px; background: transparent; border: 1px solid {{c.ring}}; border-radius: 50%"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{c.swatch}}"></span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8"><span>Dial</span><span style="color: #ECE6DA">{{dialName}}</span></p>
+<div role="group" aria-label="Dial" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{dials}}" as="d" hint-placeholder-count="4">
+<button type="button" aria-label="{{d.name}}" aria-pressed="{{d.pressed}}" data-on-click="{{d.pick}}" style="width: 52px; height: 52px; padding: 5px; background: transparent; border: 1px solid {{d.ring}}; border-radius: 50%"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{d.swatch}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(236,230,218,0.16)">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8"><span>Strap</span><span style="color: #ECE6DA">{{strapName}}</span></p>
+<div role="group" aria-label="Strap" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{straps}}" as="s" hint-placeholder-count="4">
+<button type="button" aria-label="{{s.name}}" data-on-click="{{s.pick}}" style="width: 52px; height: 52px; padding: 5px; background: transparent; border: 1px solid {{s.ring}}; border-radius: 50%"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{s.swatch}}"></span></button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="pd-engrave" style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8"><span>Caseback engraving (optional)</span><span style="color: #ECE6DA; font-variant-numeric: tabular-nums">{{engraveCount}}/20</span></label>
+<input id="pd-engrave" type="text" maxlength="20" placeholder="Up to 20 characters" autocomplete="off" data-on-change="{{onEngrave}}" data-on-focus="{{showBack}}" style="min-height: 52px; padding: 0 16px; background: #0F181C; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font: inherit; font-size: 15px">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a id="pd-buy" data-magnet href="bag.html" data-on-click="{{addToBag}}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; background: {{accent}}; color: #0B1114; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase">Add to bag</a>
+<button type="button" data-on-click="{{shareConfig}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: transparent; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M7.5 7.5 12 3l4.5 4.5"></path><path d="M5 12v7.5h14V12"></path></svg>Share this watch</button>
+<p role="status" aria-live="polite" style="margin: 0; min-height: 1.6em; font-size: 13px; line-height: 1.6; color: #ECE6DA; overflow-wrap: anywhere">{{shareMsg}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #9CA8A8">Insured hand delivery within five working days. Five-year warranty on the movement.</p>
+</div>
+</div>
+</section>
+
+<section id="pd-fit" aria-labelledby="pd-fit-title" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 80px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: {{accent}}">Fit</p>
+<h2 id="pd-fit-title" class="kt kt-view" style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.05">On your <em style="font-style: italic">wrist</em></h2>
+<p style="margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">Measure around your wrist just below the bone, then set it here. The drawing is to scale: 39 mm across, 47 mm from lug to lug.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px">
+<label for="pd-wrist" style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Wrist circumference</label>
+<output for="pd-wrist" style="font-size: 15px; font-variant-numeric: tabular-nums">{{wristCm}} cm · {{wristIn}} in</output>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Smaller wrist" data-on-click="{{wristLess}}" style="width: 44px; height: 44px; flex: none; background: transparent; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 50%; font-size: 20px; line-height: 1">&minus;</button>
+<input id="pd-wrist" type="range" min="14" max="22" step="0.5" value="{{wrist}}" data-on-change="{{onWrist}}" style="flex: 1 1 auto; min-width: 0; height: 28px; margin: 0">
+<button type="button" aria-label="Larger wrist" data-on-click="{{wristMore}}" style="width: 44px; height: 44px; flex: none; background: transparent; color: #ECE6DA; border: 1px solid rgba(236,230,218,0.3); border-radius: 50%; font-size: 20px; line-height: 1">+</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px 40px; padding-top: 24px; border-top: 1px solid rgba(236,230,218,0.16)">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">How it wears</p>
+<p style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-style: italic; font-size: 28px; line-height: 1.15">{{fitTitle}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9C1BF">{{fitNote}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Strap size</p>
+<p style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-style: italic; font-size: 28px; line-height: 1.15">{{sizeName}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9C1BF">{{sizeNote}} We will fit this size to your order.</p>
+</div>
+</div>
+</div>
+<div style="flex: 1.2 1 440px; min-width: 0; border: 1px solid rgba(236,230,218,0.14); background: radial-gradient(circle at 50% 46%, #17242A 0%, #0F181C 60%, #0B1114 100%)">
+<svg viewBox="0 0 100 76" role="img" aria-label="{{fitAria}}" style="display: block; width: 100%; height: auto">
+<defs>
+<linearGradient id="pd-arm" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#121A1E"></stop>
+<stop offset="0.5" stop-color="#2F3E45"></stop>
+<stop offset="1" stop-color="#121A1E"></stop>
+</linearGradient>
+<radialGradient id="pd-dialg" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="{{w.d1}}"></stop>
+<stop offset="0.92" stop-color="{{w.d2}}"></stop>
+</radialGradient>
+<linearGradient id="pd-metal" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="{{w.m1}}"></stop>
+<stop offset="0.5" stop-color="{{w.m3}}"></stop>
+<stop offset="1" stop-color="{{w.m2}}"></stop>
+</linearGradient>
+</defs>
+<rect x="{{arm.x}}" y="-2" width="{{arm.w}}" height="80" fill="url(#pd-arm)"></rect>
+<line x1="{{arm.x}}" y1="-2" x2="{{arm.x}}" y2="78" stroke="rgba(236,230,218,0.22)" stroke-width="0.25"></line>
+<line x1="{{arm.x2}}" y1="-2" x2="{{arm.x2}}" y2="78" stroke="rgba(236,230,218,0.22)" stroke-width="0.25"></line>
+<line x1="{{arm.f1}}" y1="2" x2="{{arm.f1}}" y2="66" stroke="{{accentHex}}" stroke-opacity="0.55" stroke-width="0.22" stroke-dasharray="1 1"></line>
+<line x1="{{arm.f2}}" y1="2" x2="{{arm.f2}}" y2="66" stroke="{{accentHex}}" stroke-opacity="0.55" stroke-width="0.22" stroke-dasharray="1 1"></line>
+<rect x="40" y="-2" width="20" height="80" fill="{{strapA}}"></rect>
+<line x1="41.3" y1="-2" x2="41.3" y2="78" stroke="{{stitch}}" stroke-width="0.25" stroke-dasharray="0.9 0.6"></line>
+<line x1="58.7" y1="-2" x2="58.7" y2="78" stroke="{{stitch}}" stroke-width="0.25" stroke-dasharray="0.9 0.6"></line>
+<rect x="37.4" y="13.5" width="2.8" height="47" rx="0.8" fill="url(#pd-metal)"></rect>
+<rect x="59.8" y="13.5" width="2.8" height="47" rx="0.8" fill="url(#pd-metal)"></rect>
+<rect x="68.8" y="35.2" width="2.6" height="3.6" rx="0.4" fill="{{w.m1}}"></rect>
+<circle cx="50" cy="37" r="19.5" fill="url(#pd-metal)"></circle>
+<circle cx="50" cy="37" r="17.2" fill="url(#pd-dialg)" stroke="{{w.m3}}" stroke-width="0.4"></circle>
+<sc-for list="{{fitIdx}}" as="ix" hint-placeholder-count="0">
+<line x1="{{ix.x1}}" y1="{{ix.y1}}" x2="{{ix.x2}}" y2="{{ix.y2}}" stroke="{{w.h1}}" stroke-width="0.7"></line>
+</sc-for>
+<line x1="50" y1="37" x2="44.4" y2="31.8" stroke="{{w.h1}}" stroke-width="1.1" stroke-linecap="round"></line>
+<line x1="50" y1="37" x2="61.8" y2="27.6" stroke="{{w.h1}}" stroke-width="0.7" stroke-linecap="round"></line>
+<circle cx="50" cy="37" r="0.9" fill="{{w.h1}}"></circle>
+<line x1="{{dim.x}}" y1="13.5" x2="{{dim.x}}" y2="60.5" stroke="#ECE6DA" stroke-width="0.2"></line>
+<line x1="{{dim.a}}" y1="13.5" x2="{{dim.b}}" y2="13.5" stroke="#ECE6DA" stroke-width="0.2"></line>
+<line x1="{{dim.a}}" y1="60.5" x2="{{dim.b}}" y2="60.5" stroke="#ECE6DA" stroke-width="0.2"></line>
+<text x="{{dim.t}}" y="38" fill="#ECE6DA" stroke="#0B1114" stroke-width="0.9" paint-order="stroke" font-size="2.6" font-family="Hanken Grotesk Variable, Hanken Grotesk, Arial, sans-serif" letter-spacing="0.2">47 mm<tspan x="{{dim.t}}" dy="3.4" font-size="2.1" fill="#9CA8A8">lug to lug</tspan></text>
+<line x1="{{arm.f1}}" y1="70" x2="{{arm.f2}}" y2="70" stroke="{{accentHex}}" stroke-width="0.25"></line>
+<line x1="{{arm.f1}}" y1="68.6" x2="{{arm.f1}}" y2="71.4" stroke="{{accentHex}}" stroke-width="0.25"></line>
+<line x1="{{arm.f2}}" y1="68.6" x2="{{arm.f2}}" y2="71.4" stroke="{{accentHex}}" stroke-width="0.25"></line>
+<text x="50" y="74.6" text-anchor="middle" fill="{{accentHex}}" stroke="#0B1114" stroke-width="0.9" paint-order="stroke" font-size="2.6" font-family="Hanken Grotesk Variable, Hanken Grotesk, Arial, sans-serif" letter-spacing="0.2">Your wrist: about {{flatMm}} mm across the top</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="pd-more" style="border-top: 1px solid rgba(236,230,218,0.14); background: #0F181C">
+<div style="max-width: 1320px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<h2 id="pd-more" class="kt kt-view" style="flex: 1 1 280px; margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.05">The <em style="font-style: italic">particulars</em></h2>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid rgba(236,230,218,0.14)">
+<details class="pd-acc" open="{{true}}" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<summary data-on-click="{{accClick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; cursor: pointer; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 24px; line-height: 1.2">Specification<span class="pd-plus" aria-hidden="true" style="position: relative; flex: none; width: 16px; height: 16px"><span style="position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: {{accent}}"></span><span style="position: absolute; left: 7.5px; top: 0; width: 1px; height: 16px; background: {{accent}}"></span></span></summary>
+<dl style="margin: 0; padding: 0 0 20px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Case</dt><dd style="margin: 0; font-size: 16px">{{w.case}}</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid rgba(236,230,218,0.14)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Crystal</dt><dd style="margin: 0; font-size: 16px">Sapphire, front and caseback</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid rgba(236,230,218,0.14)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Dial</dt><dd style="margin: 0; font-size: 16px">{{w.dial}}</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid rgba(236,230,218,0.14)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Movement</dt><dd style="margin: 0; font-size: 16px">Self-winding, small seconds at six</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid rgba(236,230,218,0.14)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Water resistance</dt><dd style="margin: 0; font-size: 16px">50 metres</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid rgba(236,230,218,0.14)"><dt style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #9CA8A8">Strap</dt><dd style="margin: 0; font-size: 16px">{{strapName}}, {{w.buckle}}</dd></div>
+</dl>
+</details>
+<details class="pd-acc" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<summary data-on-click="{{accClick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; cursor: pointer; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 24px; line-height: 1.2">Movement and finishing<span class="pd-plus" aria-hidden="true" style="position: relative; flex: none; width: 16px; height: 16px"><span style="position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: {{accent}}"></span><span style="position: absolute; left: 7.5px; top: 0; width: 1px; height: 16px; background: {{accent}}"></span></span></summary>
+<p style="margin: 0; padding: 0 0 32px; max-width: 60ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">A self-winding movement with small seconds at six, regulated by the house in five positions before it is cased. The bridges carry Geneva stripes, and the rotor turns behind the sapphire caseback.</p>
+</details>
+<details class="pd-acc" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<summary data-on-click="{{accClick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; cursor: pointer; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 24px; line-height: 1.2">Delivery and returns<span class="pd-plus" aria-hidden="true" style="position: relative; flex: none; width: 16px; height: 16px"><span style="position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: {{accent}}"></span><span style="position: absolute; left: 7.5px; top: 0; width: 1px; height: 16px; background: {{accent}}"></span></span></summary>
+<p style="margin: 0; padding: 0 0 32px; max-width: 60ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">Insured hand delivery worldwide within five working days, in a signed box. If it is not right, return it unworn within 30 days for a full refund.</p>
+</details>
+<details class="pd-acc" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<summary data-on-click="{{accClick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; cursor: pointer; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 24px; line-height: 1.2">Warranty and service<span class="pd-plus" aria-hidden="true" style="position: relative; flex: none; width: 16px; height: 16px"><span style="position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: {{accent}}"></span><span style="position: absolute; left: 7.5px; top: 0; width: 1px; height: 16px; background: {{accent}}"></span></span></summary>
+<p style="margin: 0; padding: 0 0 32px; max-width: 60ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">Five years on the movement. The first service is carried out by the house, and every watch can be brought to the Mayfair salon for servicing.</p>
+</details>
+<details class="pd-acc" style="border-top: 1px solid rgba(236,230,218,0.14)">
+<summary data-on-click="{{accClick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; cursor: pointer; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Times New Roman', serif; font-size: 24px; line-height: 1.2">Engraving and straps<span class="pd-plus" aria-hidden="true" style="position: relative; flex: none; width: 16px; height: 16px"><span style="position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: {{accent}}"></span><span style="position: absolute; left: 7.5px; top: 0; width: 1px; height: 16px; background: {{accent}}"></span></span></summary>
+<p style="margin: 0; padding: 0 0 32px; max-width: 60ch; font-size: 16px; line-height: 1.7; color: #B9C1BF">Engraving is cut by hand on the caseback and adds two working days. Every strap has quick-release bars, so you can change it in seconds without a tool.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+
+<div id="pd-bar" aria-hidden="{{barHidden}}" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(11,17,20,0.97); border-top: 1px solid rgba(236,230,218,0.16); transform: {{barT}}; visibility: {{barVis}}; transition: {{barTr}}">
+<div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px 24px">
+<span aria-hidden="true" style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: {{caseBg}}"><span style="position: absolute; inset: 5px; border-radius: 50%; background: {{dialBg}}"></span></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-style: italic; font-size: 20px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.name}}</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #9CA8A8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{strapName}} · Size {{sizeLetter}}</p>
+</div>
+<span id="pd-bar-price" style="flex: none; font-size: 16px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums">{{w.price}}</span>
+<a id="pd-bar-buy" data-magnet href="bag.html" data-on-click="{{addToBag}}" style="flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 28px; background: {{accent}}; color: #0B1114; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase">Add to bag</a>
+</div>
+</div>
+
+<footer style="border-top: 1px solid rgba(236,230,218,0.14)">
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<span style="font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, serif; font-size: 18px; letter-spacing: 0.34em; text-transform: uppercase">Maison Aurel</span>
+<span style="font-size: 12px; letter-spacing: 0.12em; color: #9CA8A8">© 2026 Maison Aurel</span>
+<p style="flex: 1 1 100%; margin: 0; padding-top: 24px; border-top: 1px solid rgba(236,230,218,0.14); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #9CA8A8">Concept project · Fictional brand, illustrative prices · Made by <span style="color: {{accent}}">Amirreza Ashab</span> · <a href="about.html" style="display: inline-block; padding: 4px 0; color: #ECE6DA">About this project</a></p>
+</div>
+</footer>
+</div>

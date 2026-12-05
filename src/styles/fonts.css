@@ -1,0 +1,36 @@
+/*
+ * Fonts, self-hosted (no request to Google: faster first paint, and no
+ * visitor IP sent to a third party under UK/EU privacy law).
+ * Fontsource variable packages; unicode-range means only the subsets a page
+ * uses are downloaded. Bodoni Moda carries weight and optical size, so large
+ * headlines get the fine display cut automatically (font-optical-sizing: auto).
+ */
+@import '@fontsource-variable/bodoni-moda/standard.css';
+@import '@fontsource-variable/bodoni-moda/standard-italic.css';
+@import '@fontsource-variable/hanken-grotesk';
+
+/*
+ * Metric-matched fallbacks: while the web fonts load, local fonts are scaled
+ * to the same widths and line heights, so the swap moves nothing (CLS 0).
+ * size-adjust = ratio of average character widths; overrides = metric / UPM / size-adjust.
+ * Bodoni Moda (11pt master): ascent 2250, descent 800, UPM 2000, xWidthAvg 928.
+ * Times New Roman: UPM 2048, xWidthAvg 832.
+ */
+@font-face {
+  font-family: 'Bodoni Moda Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  size-adjust: 114.22%;
+  ascent-override: 98.5%;
+  descent-override: 35.02%;
+  line-gap-override: 0%;
+}
+
+/* Hanken Grotesk: ascent 1000, descent 303, UPM 1000, xWidthAvg 450. Arial: UPM 2048, xWidthAvg 913. */
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 100.94%;
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
+  line-gap-override: 0%;
+}
