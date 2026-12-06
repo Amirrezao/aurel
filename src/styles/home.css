@@ -248,3 +248,13 @@ html:not(.gl-noposter).gl-story #aw-stage { display: none; }
   .cd-mirror { -webkit-box-reflect: initial; }
   .cd-mirror [style*="0 24px 48px"] { box-shadow: 0 14px 22px rgba(0,0,0,0.5) !important; }
 }
+
+/* Touch screens: the gold words hold a still highlight instead of an endless
+   sweep (an animated custom property repaints the text on every frame), and
+   the stand keeps eight of its floating motes rather than twenty-six. */
+@media (hover: none) {
+  .gold { animation: none; }
+}
+@media (pointer: coarse) {
+  .aw-dust:nth-child(n+9) { display: none; }
+}
