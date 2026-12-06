@@ -239,3 +239,12 @@ html:not(.gl-noposter).gl-story #aw-stage { display: none; }
 }
 @keyframes st-rail-fill { to { transform: scaleY(1); } }
 @keyframes st-rail-cart { to { transform: translateY(100%); } }
+
+/* Touch screens: the collection cards drop their mirror reflection (each one
+   paints the whole drawn watch a second time under a fading mask) and keep a
+   tighter case shadow, so the four cards cost far less to paint as they
+   scroll into view. The dark shelf under each watch still reads as a surface. */
+@media (pointer: coarse) {
+  .cd-mirror { -webkit-box-reflect: initial; }
+  .cd-mirror [style*="0 24px 48px"] { box-shadow: 0 14px 22px rgba(0,0,0,0.5) !important; }
+}
