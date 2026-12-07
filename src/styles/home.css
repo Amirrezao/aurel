@@ -258,3 +258,15 @@ html:not(.gl-noposter).gl-story #aw-stage { display: none; }
 @media (pointer: coarse) {
   .aw-dust:nth-child(n+9) { display: none; }
 }
+
+/* Touch screens: the stand's box is as plain as the product page's. The
+   blurred light beam, the floating motes, the drifting silk and the mirror
+   reflection go; together they kept something moving on every frame, so the
+   phone recomposited the blur over the whole box each time. The lamp and
+   night gradients, which never move there, stay. */
+@media (pointer: coarse) {
+  #viewer > [style*="blur(22px)"] { display: none; }
+  .aw-dust { display: none; }
+  #aw-silk { display: none; }
+  #aw-viewer { -webkit-box-reflect: initial; }
+}

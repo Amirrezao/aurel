@@ -71,6 +71,11 @@ export class StandStage implements Stage {
   private sel = -1;
   private nightMix = 0;
   private prevRy = 0;
+  /** Phones and tablets: no drifting silk and no lume halo, as on the product
+   *  page. The silk alone asks for a new frame eight times a second for as
+   *  long as the stand is near the screen; without it the stand redraws only
+   *  for the watch itself (its reveal, a turn, the seconds hand). */
+  private lite = false;
   /** css size of the stand, for framing */
   cssWidth = 1;
   cssHeight = 1;
@@ -85,6 +90,8 @@ export class StandStage implements Stage {
 
   setup(renderer: WebGPURenderer, tier: GpuTier): void {
     this.renderer = renderer;
+    this.lite = tier.mobile;
+    this.silk.mesh.visible = !this.lite;
     this.applyStudio();
     // The studio follows the page's light phase (day, dusk, night, dawn).
     this.phaseWatch?.disconnect();
@@ -114,7 +121,7 @@ export class StandStage implements Stage {
   }
 
   beforeRender(renderer: WebGPURenderer): void {
-    this.silk.render(renderer);
+    if (!this.lite) this.silk.render(renderer);
   }
 
   /** Where the canvas sits inside the lit box, for the silk's layout. */
@@ -136,7 +143,7 @@ export class StandStage implements Stage {
     this.bloomNode?.dispose();
     this.pipeline = null;
     this.bloomNode = null;
-    if (tier.tier < 2) return; // entry level: the lume still glows, without the halo
+    if (tier.tier < 2 || this.lite) return; // entry level and phones: the lume still glows, without the halo
     const scenePass = pass(this.scene, this.camera);
     const targets = mrt({ output, emissive });
     targets.setBlendMode('emissive', new BlendMode(MaterialBlending));
@@ -277,7 +284,7 @@ export class StandStage implements Stage {
     model.group.visible = !story;
     const needs = story ? false : model.update(dt, time, turnSpeed, reducedMotion);
     const ref = REFERENCES[Math.max(0, Math.min(REFERENCES.length - 1, i.sel))];
-    const silk = this.silk.update(dt, time, ref.skin.d1, i.night, i.lx, i.ly, reducedMotion);
+    const silk = this.lite ? false : this.silk.update(dt, time, ref.skin.d1, i.night, i.lx, i.ly, reducedMotion);
     this.drawn = { ...i };
     const fading = Math.abs(this.nightMix - (i.night ? 1 : 0)) > 0.002;
     return merge(fading || this.camMoving || revealing || needs, silk);
