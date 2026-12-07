@@ -119,8 +119,7 @@ export async function bootStand(): Promise<void> {
     // is on screen, in the exploded view once the stand is gone and the
     // exploded view is near. Moving a canvas keeps its GPU context.
     let standSeen = true, insideSeen = false;
-    const decide = () => {
-      const want = !standSeen && insideSeen ? 'inside' : 'stand';
+    const moveTo = (want: 'stand' | 'inside') => {
       if (want === host) return;
       host = want;
       if (want === 'inside') {
@@ -137,6 +136,21 @@ export async function bootStand(): Promise<void> {
         bridge.active = true;
       }
     };
+    const decide = () => { moveTo(!standSeen && insideSeen ? 'inside' : 'stand'); };
+    // On touch screens the canvas goes to whichever of the two sections shows
+    // more of itself once the scroll rests. In the text between them, where
+    // neither is on screen, it stays where it is: a short pause there no
+    // longer pays for a move, a new scene and a full-quality frame (and the
+    // move back) while neither 3D view can even be seen.
+    const onScreen = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    };
+    const decideTouch = () => {
+      const s = onScreen(viewer), i = onScreen(stBox);
+      if (s === 0 && i === 0) return;
+      moveTo(i > s ? 'inside' : 'stand');
+    };
     // Compile the exploded view in idle time while the stand is on show, so the
     // hand-over to act III never stalls on shaders.
     const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 1500));
@@ -150,15 +164,23 @@ export async function bootStand(): Promise<void> {
       if (!touchScreen) { decide(); return; }
       clearTimeout(waiting);
       const quiet = performance.now() - scrolledAt;
-      if (quiet >= 180) { decide(); return; }
+      if (quiet >= 180) { decideTouch(); return; }
       waiting = window.setTimeout(settle, 180 - quiet + 20);
     };
     if (touchScreen) {
       addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
       addEventListener('scrollend', settle, { passive: true });
     }
-    new IntersectionObserver(([e]) => { standSeen = e.isIntersecting; settle(); }).observe(viewer);
-    new IntersectionObserver(([e]) => { insideSeen = e.isIntersecting; settle(); }, { rootMargin: '300px 0px' }).observe(stBox);
+    if (touchScreen) {
+      // Called back as each section comes on screen, leaves it, or changes
+      // share of it, so the choice above is made even where scrollend is missing.
+      const steps = { threshold: [0, 0.25, 0.5, 0.75, 1] };
+      new IntersectionObserver(settle, steps).observe(viewer);
+      new IntersectionObserver(settle, steps).observe(stBox);
+    } else {
+      new IntersectionObserver(([e]) => { standSeen = e.isIntersecting; settle(); }).observe(viewer);
+      new IntersectionObserver(([e]) => { insideSeen = e.isIntersecting; settle(); }, { rootMargin: '300px 0px' }).observe(stBox);
+    }
   }
   Object.assign(window, { __aurelStandEngine: engine, __aurelExploded: exploded });
 }
