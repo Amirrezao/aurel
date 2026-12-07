@@ -258,10 +258,3 @@ html:not(.gl-noposter).gl-story #aw-stage { display: none; }
 @media (pointer: coarse) {
   .aw-dust:nth-child(n+9) { display: none; }
 }
-
-/* Touch screens: the stand drops its mirror reflection too. The canvas it
-   would mirror moves between the stand and the opened watch as the page
-   rests, and each move rebuilds the reflected copy. The floor stays. */
-@media (pointer: coarse) {
-  #aw-viewer { -webkit-box-reflect: initial; }
-}
